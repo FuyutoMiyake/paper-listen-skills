@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-dest = Path(__file__).resolve().parents[1] / "skills" / "paper-listen" / "assets"
+dest = Path(__file__).resolve().parents[1] / "app" / "assets"
 packages = {
     "pdfjs-dist": "5.4.624",
     "wink-nlp": "2.4.0",

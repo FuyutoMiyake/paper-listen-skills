@@ -1,11 +1,11 @@
 ---
 name: paper-listen
-description: "Turn an English research PDF into a local Paper Listen reader with synchronized audio, sentence highlights, grammar notes and vocabulary. Use for Paper Listenへの追加、論文のリスニング教材作成. For first-time setup use paper-listen-setup. Excludes plain summaries or translation."
+description: "Turn an English research PDF into a local Paper Listen reader with synchronized audio, sentence highlights, grammar notes and vocabulary. Use for a new paper. Use paper-listen-update for existing entries. For first-time setup use paper-listen-setup. Excludes plain summaries or translation."
 ---
 
 # Paper Listen
 
-Use the actual folder containing this SKILL.md as SK. LIB defaults to "$HOME/PaperListen" or the user's existing private library. Use an absolute PDF path and a fresh empty W outside Git (on macOS or Linux, use a private temporary directory such as `W=$(mktemp -d)`). Each paper gets a stable, non-identifying lowercase slug ID and a short TITLE. Check library.json for existing records first. Do not replace a different edition silently.
+Use the installed folder containing this SKILL.md as SK. In a source checkout set SK to the app directory. LIB defaults to "$HOME/PaperListen" or the user's existing private library. Use an absolute PDF path and a fresh empty W outside Git (on macOS or Linux, use a private temporary directory such as `W=$(mktemp -d)`). Each paper gets a stable, non-identifying lowercase slug ID and a short TITLE. Check library.json for existing records first. Do not replace a different edition silently.
 
 ## Library search
 
@@ -56,3 +56,8 @@ uv run --python 3.12 --script "$SK/scripts/verify.py" "$LIB/$ID.html"
 TAGS is a comma-separated string, optionally empty. For an explicit replacement use --update. If the user chooses device voice, skip synthesis and add --device-voice at build time. Disclose that the file then needs an installed English voice. For playback problems check the browser and audio encoder.
 
 Verify first, middle and final highlights and pronunciation manually when possible. Tell the user which checks ran, any omissions, and the reader and shelf paths. The HTML contains the original PDF. Keep it, notes, audio, and library.json private. Never upload by default. If the user also requests private hosting follow the sibling setup's Cloudflare guide and preserve the approved list.
+
+
+## Journal metadata
+
+When the user wants a JIF, use the [update skill](../paper-listen-update/SKILL.md) to verify the journal, metric year, exact value and public source. You can pass --journal, --year (paper year), --jif, --jif-year and --jif-source during add. A missing metric is acceptable. Never invent a number for a real journal.

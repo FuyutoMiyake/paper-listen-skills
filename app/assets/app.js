@@ -149,7 +149,7 @@ async function readLocal(pdf,token){
  let pages=[],dup=new Map(),height={};
  for(let i=1;i<=pdf.numPages;i++){
   if(stage!==token)throw Error('cancel');
-  txt('state','PDFを解析中  '+i+' / '+pdf.numPages);
+  txt('state','Reading PDF  '+i+' / '+pdf.numPages);
   const p=await pdf.getPage(i),rows=await pageWords(p);
   for(const l of rows){
    l.pg=i;if(l.margin)dup.set(l.norm,(dup.get(l.norm)||0)+1);
@@ -210,7 +210,7 @@ async function load(book,idx){
   }
   let chunks=book.chunks||await readLocal(temp,token);
   if(token!==stage)return;
-  if(!Array.isArray(chunks)||chunks.some(c=>typeof c.t!=='string'||!Array.isArray(c.r)||!c.r.length||c.r.some(r=>r.length!==5||!r.every(Number.isFinite)||!sizes[r[0]-1])))throw Error('読み上げデータを確認できません');
+  if(!Array.isArray(chunks)||chunks.some(c=>typeof c.t!=='string'||!Array.isArray(c.r)||!c.r.length||c.r.some(r=>r.length!==5||!r.every(Number.isFinite)||!sizes[r[0]-1])))throw Error('Invalid reading data');
   if(doc)doc.destroy().catch(()=>{});
   layoutObserver?.disconnect();pg=sizes;doc=temp;live=book;editionId=book.id;seq=chunks;
   const saved=get('item:'+editionId,{});
@@ -241,11 +241,11 @@ async function load(book,idx){
   phase=seq.length?'paused':'empty';$('play').disabled=!seq.length;
   for(const id of ['loop','again','echo','star','seek','follow','prev','skip'])$(id).disabled=!seq.length;
   if(seq.length){selectSentence(index,false,true);if(index===first&&seq[index].r[0][0]===1&&seq[index].r[0][4]*pg[0].el.clientWidth/pg[0].w<vp.clientHeight*.87)vp.scrollTop=0;}
-  else{txt('sentence','テキストを抽出できないPDFです。画像のみの場合はOCR処理済みのPDFを追加してください。');txt('syntax','');txt('terms','');txt('pos','');txt('section','PDF');txt('previous','');txt('next','');$('lookup').hidden=true;showState()}
+  else{txt('sentence','No transcript available for this PDF.');txt('syntax','');txt('terms','');txt('pos','');txt('section','PDF');txt('previous','');txt('next','');$('lookup').hidden=true;showState()}
   updatePage();save();return true;
  }catch(err){
   if(token!==stage)return;
-  console.error(err);phase=live?'paused':'init';$('play').disabled=!seq.length;showState();txt('title',live?.title||'Paper Listen');toast(err.name==='PasswordException'?'パスワードのないPDFを選択してください。':'このファイルを開けませんでした。別のPDFを選択してください。',true);return false
+  console.error(err);phase=live?'paused':'init';$('play').disabled=!seq.length;showState();txt('title',live?.title||'Paper Listen');toast(err.name==='PasswordException'?'This PDF is password protected.':'Unable to open this paper. Reload the page to try again.',true);return false
  }
 }
 let sizeTimer=0;
@@ -289,7 +289,7 @@ function marker(p){
  p.el.querySelector('.atline')?.remove();
  if(!seq[index]||!p.layer)return;
  const [n,x,y,b,bm]=seq[index].r[0];if($page(n)!==p)return;
- const el=node('button','atline');el.dataset.i=index;el.title='この文の最初から再生';
+ const el=node('button','atline');el.dataset.i=index;el.title='Play from this sentence';
  const i=node('i');icon(i,'play');el.append(i);el.style.left=Math.max(15,Math.min(x-12,Math.min(...p.rows.map(r=>r.x))-12))/p.w*100+'%';el.style.top=(y+bm)*50/p.h+'%';p.el.appendChild(el)
 }
 function updatePage(){
@@ -396,12 +396,12 @@ function selectSentence(i,animated=true,ins=false){
 function showState(){
  const work=['playing','gap','echo'].includes(phase);
  document.body.classList.toggle('playing',phase==='playing'||phase==='phrase');icon($('play'),work||phase==='phrase'?'pause':'play');
- $('play').setAttribute('aria-label',work?'一時停止':'再生');
- txt('state',({loading:'PDFを読み込んでいます',paused:'一時停止',playing:'再生中',end:'最後まで再生しました',empty:'PDF 表示のみ',phrase:'フレーズを再生中',echo:'声に出してみましょう',gap:'再生中',init:'準備中'})[phase]);
+ $('play').setAttribute('aria-label',work?'Pause':'Play');
+ txt('state',({loading:'Loading PDF…',paused:'Pause',playing:'Playing',end:'End of paper',empty:'PDF only',phrase:'Playing phrase',echo:'Repeat aloud',gap:'Playing',init:'Getting ready'})[phase]);
  const clip=seq[index];
- txt('hint',phase==='echo'?'文の長さに合わせて自動で再開':phase==='loading'?'':work?'ダブルクリックで一時停止':'文をクリックして再生  ·  Space で再開');
- if(phase==='paused'&&index===first&&loadedIndex===-1){txt('state','文をクリックして再生');txt('hint','ダブルクリックで一時停止  ·  ← → で移動')}
- if(phase==='playing'&&clip)txt('state',clip.a&&!prefs.voice&&mode!=='tts'?'再生中  ·  Kokoro':'再生中  ·  端末音声')
+ txt('hint',phase==='echo'?'Playback resumes automatically':phase==='loading'?'':work?'Double-click to pause':'Select a sentence or press Space to resume');
+ if(phase==='paused'&&index===first&&loadedIndex===-1){txt('state','Select a sentence to play');txt('hint','Double-click to pause · ← → to navigate')}
+ if(phase==='playing'&&clip)txt('state',clip.a&&!prefs.voice&&mode!=='tts'?'Playing  ·  Kokoro':'Playing  ·  Device voice')
 }
 function sourceReset(){
  audio.pause();audio.removeAttribute('src');if(sourceURL)URL.revokeObjectURL(sourceURL);sourceURL='';loadedIndex=-1
@@ -439,7 +439,7 @@ function go(i,resume=false){
     const n=a.r[0][0],remaining=a.r.filter(q=>q[0]===n).length/a.r.length;
     focusT=setTimeout(()=>{if(token===playToken)toPage(n+1)},Math.max(0,(audio.duration*remaining-audio.currentTime)*1000/prefs.rate))
    }
-  }).catch(e=>{if(token!==playToken)return;if(e.name==='NotAllowedError'){pauseReading();toast('再生ボタンを押して音声を開始してください。')}else fallback()})
+  }).catch(e=>{if(token!==playToken)return;if(e.name==='NotAllowedError'){pauseReading();toast('Press Play to start listening.')}else fallback()})
  }else{sourceReset();browserVoice(a.t,token)}
 }
 function voices(){
@@ -452,14 +452,14 @@ function browserVoice(t,token,phrase=false,tries=0){
  mode='tts';showState();const available=voices();
  if(synth&&!available.length&&!synth.getVoices().length&&tries<6){timer=setTimeout(()=>browserVoice(t,token,phrase,tries+1),180);return}
  if(!synth||!available.length){
-  pauseReading();toast('端末に英語の読み上げ音声がありません。システム設定で英語の音声を追加してください。',true);return
+  pauseReading();toast('Install an English voice on your device to hear individual words.',true);return
  }
  const u=new SpeechSynthesisUtterance(t);
  const voice=available.find(v=>v.voiceURI===prefs.voice)||available[0];u.lang=voice?.lang||'en-US';if(voice)u.voice=voice;
  u.rate=prefs.rate;
  u.onstart=()=>{playedAt=performance.now()};
  u.onend=()=>{if(token!==playToken)return;utterance=null;if(phrase){phase='paused';showState()}else finished(token,Math.max(1,(performance.now()-playedAt)/1000))};
- u.onerror=e=>{if(token!==playToken)return;utterance=null;pauseReading();toast('音声を再生できません。設定で別の英語音声を選んでください。',true)};
+ u.onerror=e=>{if(token!==playToken)return;utterance=null;pauseReading();toast('Unable to play. Choose a different voice in Settings.',true)};
  utterance=u;synth.speak(u);
 }
 function sayPhrase(t){silence();phase='phrase';showState();browserVoice(t,playToken,true)}
@@ -478,8 +478,8 @@ function togglePlay(){
 }
 on('play',togglePlay);on('again',()=>go(index));on('skip',()=>go(index+1));on('prev',()=>go(index-1));
 on('follow',()=>follow(true));on('slash',()=>{prefs.show=!prefs.show;syncPrefs()});
-on('loop',()=>{prefs.loop=!prefs.loop;if(prefs.loop)prefs.stop=false;syncPrefs();toast(prefs.loop?'この文を繰り返します':'連続再生')});
-on('echo',()=>{prefs.echo=!prefs.echo;if(prefs.echo)prefs.stop=false;syncPrefs();toast(prefs.echo?'各文の後に同じ長さの練習時間を入れます':'練習用の間をオフにしました')});
+on('loop',()=>{prefs.loop=!prefs.loop;if(prefs.loop)prefs.stop=false;syncPrefs();toast(prefs.loop?'Repeating this sentence':'Continuous playback')});
+on('echo',()=>{prefs.echo=!prefs.echo;if(prefs.echo)prefs.stop=false;syncPrefs();toast(prefs.echo?'Playback will pause after each sentence for you to repeat it.':'Shadowing off')});
 on('in',()=>{zoom=Math.min(2.25,zoom+.15);resize()});
 on('out',()=>{zoom=Math.max(.7,zoom-.15);resize()});on('fit',()=>{zoom=1;resize()});
 on('prevPage',()=>toPage(visiblePage-1));on('nextPage',()=>toPage(visiblePage+1));
@@ -488,7 +488,7 @@ $('seek').oninput=e=>{pauseReading();selectSentence(+e.target.value,false,true)}
 $('seek').onchange=()=>go(index);
 on('star',()=>{
  if(!seq[index])return;
- if(bookmarks.has(index)){bookmarks.delete(index);toast('保存を解除しました')}else{bookmarks.add(index);toast('復習用に保存しました')}
+ if(bookmarks.has(index)){bookmarks.delete(index);toast('Sentence removed')}else{bookmarks.add(index);toast('Sentence saved')}
  toggle('star',bookmarks.has(index));txt('count',bookmarks.size||'');save()
 });
 let hovered;
@@ -554,32 +554,32 @@ function opt(t,key,options){
  syncPrefs()};label.append(el);dbody.append(label)
 }
 on('settings',()=>{
- drawer('再生と表示');
- opt('読み上げ音声','voice',[['',seq[index]?.a?'Kokoro · af_heart':'端末の英語音声'],...voices().map(v=>[v.voiceURI,v.name+' · '+v.lang])]);
- opt('文と文の間','pause',[[0,'なし'],[.45,'0.45 秒'],[1,'1 秒'],[2,'2 秒'],[4,'4 秒']]);
- opt('再生方法','stop',[[false,'連続再生'],[true,'1文ごとに停止']]);
- opt('解説の文字','big',[[false,'標準'],[true,'大きめ']]);
- h3('操作ガイド');
- para('PDFの文や右側の英文をクリックすると、その文の最初から再生します。画面をダブルクリックすると一時停止、もう一度ダブルクリックすると同じ文の最初から再生します。');
- para('Space で一時停止・再開。 ← → で前後の文へ。 R で聞き直し、L で1文リピート、B で保存、/ で検索。');
- para('下の波形ボタンで、各文の後にほぼ同じ長さの無音を入れます。声に出して練習できます。単語の発音は端末の英語音声です。');
- h3('この版について');
- para(live?.info||'PDFによっては段組みや数式、注、引用で読み順がずれることがあります。文法の推定、英英辞書の語義は文脈に合わない場合があります。');
- para('ファイルはブラウザ内で処理します。保存した文と読書位置はこのブラウザで管理されます。別のブラウザや端末には同期されません。');
- entry('原本のPDFを開く','',()=>{
+ drawer('Playback and display');
+ opt('Voice','voice',[['',seq[index]?.a?'Kokoro · af_heart':'Device voice'],...voices().map(v=>[v.voiceURI,v.name+' · '+v.lang])]);
+ opt('Pause between sentences','pause',[[0,'None'],[.45,'0.45 s'],[1,'1 s'],[2,'2 s'],[4,'4 s']]);
+ opt('Playback','stop',[[false,'Continuous playback'],[true,'Stop after each sentence']]);
+ opt('Note size','big',[[false,'Default'],[true,'Large']]);
+ h3('How to listen');
+ para('Select a sentence in the PDF or transcript to hear it. Double-click to pause or restart that sentence.');
+ para('Press Space to pause or resume, ← or → to move, R to replay, L to loop, B to save a sentence and / to search.');
+ para('Select the waveform to pause after each sentence for speaking practice. Your device reads individual words aloud.');
+ h3('About this edition');
+ para(live?.info||'Check extracted text and study notes against the original.');
+ para('Paper bookmarks, saved sentences and reading positions stay in this browser. Use the bookmark in the top bar to save the whole paper.');
+ entry('Open original PDF','',()=>{
   const blob=new Blob([typeof live.pdf==='string'?enc64(live.pdf):live.pdf],{type:'application/pdf'});
   const u=URL.createObjectURL(blob);window.open(u,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(u),90000)
  });
- entry('クレジットとライセンス','',()=>{drawer('Credits');const p=node('p','',$('notices').textContent);p.style.whiteSpace='pre-wrap';p.style.overflowWrap='anywhere';dbody.append(p)})
+ entry('Credits and licenses','',()=>{drawer('Credits');const p=node('p','',$('notices').textContent);p.style.whiteSpace='pre-wrap';p.style.overflowWrap='anywhere';dbody.append(p)})
 });
 on('rate',()=>{
- drawer('再生速度');
+ drawer('Playback speed');
  for(const v of [.6,.7,.8,.9,1,1.1,1.2,1.3,1.5,1.75,2]){
-  entry(fmt(v)+'×',v===1?'標準':'',()=>{prefs.rate=v;syncPrefs();audio.playbackRate=v;dlg.close();if(phase==='playing'&&mode==='tts')go(index)},v===prefs.rate)
+  entry(fmt(v)+'×',v===1?'Default':'',()=>{prefs.rate=v;syncPrefs();audio.playbackRate=v;dlg.close();if(phase==='playing'&&mode==='tts')go(index)},v===prefs.rate)
  }
 });
 function toc(){
- drawer('目次・文を検索');
+ drawer('Contents and search');
  const input=node('input');input.type='search';input.placeholder='Search this paper';input.setAttribute('aria-label','Search this paper');
  const list=node('div');dbody.append(input,list);
  function fill(){
@@ -592,14 +592,14 @@ function toc(){
    last=a.s;page=p;
    entry(q?a.t:(a.note?a.s:a.t.slice(0,80)+'…'),'p. '+p+'   ·   '+(i+1)+' / '+seq.length,()=>{dlg.close();pauseReading();selectSentence(i,true,true)},i===index,list)
   }
-  if(!list.childElementCount)list.append(node('p','','該当する文はありません。'));
+  if(!list.childElementCount)list.append(node('p','','No matching sentences.'));
  }
  input.oninput=fill;fill();input.focus()
 }
 on('sect',toc);on('toc',toc);
 on('marks',()=>{
- drawer('保存した文');
- if(!bookmarks.size)para('復習したい文でしおりを押すか、B キーで保存します。');
+ drawer('Saved sentences');
+ if(!bookmarks.size)para('Press B or select the star beside a sentence to save it here.');
  for(const i of [...bookmarks].sort((a,b)=>a-b)){
   const a=seq[i];entry(a.t,'p. '+a.r[0][0]+'   ·   '+(i+1)+' / '+seq.length,()=>{dlg.close();go(i)},i===index)
  }
@@ -607,4 +607,4 @@ on('marks',()=>{
 
 on('books',()=>{pauseReading();location.assign('./index.html')});
 window.addEventListener('pagehide',()=>{save();pauseReading()});
-syncPrefs();voices();load(initial).catch(()=>txt('hint','ページを読み直してください。'));
+syncPrefs();voices();load(initial).catch(()=>txt('hint','Reload this page to try again.'));

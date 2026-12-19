@@ -44,8 +44,10 @@ with sync_playwright() as pw:
     assert page.locator("input[type=file]").count() == 0
     page.locator("#play:enabled").wait_for(timeout=30000)
     assert page.evaluate(
-        "()=>seq.length > 0 && seq.every(row=>row.r.length&&row.note.length)"
+        "()=>seq.length > 0 && seq.every(row=>row.r.length && (!row.note || row.note.length>=3))"
     )
+    page.wait_for_function("()=>document.querySelector('#syntax').textContent.length>0")
+    assert "unavailable" not in page.locator("#syntax").inner_text()
     if page.evaluate("()=>!!seq[index].a"):
         page.locator("#play").click()
         page.wait_for_function(
@@ -59,17 +61,20 @@ with sync_playwright() as pw:
     page.locator("#play:enabled").wait_for()
     assert page.evaluate("()=>bookmarks.size===1")
     page.locator("#books").click()
-    page.locator("article a").first.wait_for()
+    page.locator("article a.reader").first.wait_for()
     assert any(
         a.get_attribute("href") == "./" + args.reader.name
-        for a in page.locator("article a").all()
+        for a in page.locator("article a.reader").all()
     )
-    page.locator("article button").first.click()
+    for link in page.locator("article a.impact").all():
+        assert link.get_attribute("href").startswith("https://")
+        assert "JIF " in link.inner_text()
+    page.locator("article button.save").first.click()
     page.locator("#favorites").click()
     assert page.locator("article").count() == 1
     search = page.get_by_role("searchbox")
     shelf_url = page.url
-    title = page.locator("article a").inner_text()
+    title = page.locator("article a.reader").inner_text()
     search.fill(title[:12])
     assert page.locator("article").count() == 1
     marker = "pl-search-check-9721"
@@ -77,8 +82,11 @@ with sync_playwright() as pw:
     search.press("Enter")
     assert page.url == shelf_url and page.locator("article").count() == 0
     assert page.locator(marker).count() == 0
-    assert page.evaluate("""token => [localStorage, sessionStorage].every(
-        store => !JSON.stringify(store).includes(token))""", marker)
+    assert page.evaluate(
+        """token => [localStorage, sessionStorage].every(
+        store => !JSON.stringify(store).includes(token))""",
+        marker,
+    )
     search.fill("")
     assert page.locator("article").count() == 1
     search.focus()

@@ -19,3 +19,7 @@ skills/paper-listen/scripts/extract.py
 skills/paper-listen/scripts/library.py
 skills/paper-listen/scripts/speak.py
 skills/paper-listen/scripts/verify.py
+skills/paper-listen/paper_listen.py
+skills/paper-listen/scripts/demo.py
+skills/paper-listen-update/SKILL.md
+skills/paper-listen-update/agents/openai.yaml

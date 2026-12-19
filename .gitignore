@@ -13,7 +13,7 @@ node_modules/
 *.mp3
 *.wav
 *.html
-!skills/paper-listen/assets/shell.html
+!app/assets/shell.html
 *.onnx
 *.bin
 *.zip

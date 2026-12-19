@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy just the two skills to a user's Codex or Claude skills directory."""
+"""Copy the optional skills to a user's Codex or Claude skills directory."""
 
 from pathlib import Path
 import argparse
@@ -14,7 +14,7 @@ a = p.parse_args()
 dest = (
     a.dest or Path.home() / (".agents" if a.target == "codex" else ".claude") / "skills"
 )
-names = ["paper-listen", "paper-listen-setup"]
+names = ["paper-listen", "paper-listen-setup", "paper-listen-update"]
 locations = (
     [dest]
     if a.dest or a.target == "claude"
@@ -40,5 +40,12 @@ for name in names:
             raise SystemExit("Invalid distribution manifest")
         dst = dest / name / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(here / "skills" / name / rel, dst)
+        src = here / "skills" / name / rel
+        if name == "paper-listen" and rel.parts[0] in (
+            "scripts",
+            "assets",
+            "paper_listen.py",
+        ):
+            src = here / "app" / rel
+        shutil.copyfile(src, dst)
     print(dest / name)

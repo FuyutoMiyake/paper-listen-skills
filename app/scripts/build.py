@@ -83,6 +83,7 @@ def main():
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--info")
     p.add_argument("--title")
+    p.add_argument("--auto-notes", action="store_true")
     p.add_argument("--device-voice", action="store_true")
     if not __debug__:
         raise SystemExit("Run without -O for validation.")
@@ -101,7 +102,8 @@ def main():
         else None
     )
     seen = set()
-    for line in (w / "notes").read_text().splitlines():
+    lines = [] if a.auto_notes else (w / "notes").read_text().splitlines()
+    for line in lines:
         if not line.strip():
             continue
         stem, *note = [s.strip() for s in line.split("|")]
@@ -116,6 +118,11 @@ def main():
         seen.add(i)
         row = rows[i]
         row["note"] = note
+    assert a.auto_notes or len(seen) == len(rows), sorted(set(range(len(rows))) - seen)
+    for i, row in enumerate(rows):
+        if a.auto_notes:
+            row.pop("note", None)
+        row.pop("a", None)
         assert row["t"].strip() and row["r"], i
         for box in row["r"]:
             assert len(box) == 5 and all(math.isfinite(v) for v in box), i
@@ -139,16 +146,15 @@ def main():
             row["a"] = b64(audio)
         if a.device_voice:
             row.pop("spoken", None)
-    assert len(seen) == len(rows), sorted(set(range(len(rows))) - seen)
     make(
         a.pdf,
         a.out,
         a.title,
         rows,
         a.info
-        or "原紙面には手を加えず、本文の英文解説と音声を重ねています。参考文献や欄外などの読み上げ対象は論文ごとに異なります。",
+        or "The original PDF is embedded unchanged. Check reading order and study notes against the source.",
     )
-    print(len(seen), "passages", a.out, a.out.stat().st_size)
+    print(len(rows), "passages", a.out, a.out.stat().st_size)
 
 
 if __name__ == "__main__":

@@ -11,11 +11,15 @@ from pathlib import Path
 
 os.umask(0o077)
 here = Path(__file__).resolve().parent
+base = Path(__file__).resolve().parents[2]
+reader = base / "paper-listen"
+if not (reader / "scripts" / "library.py").is_file():
+    reader = base.parent / "app"
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("out", type=Path)
 p.add_argument("--name", required=True)
 p.add_argument("--root", type=Path, default=Path.home() / "PaperListen")
-p.add_argument("--reader", type=Path, default=here.parents[1] / "paper-listen")
+p.add_argument("--reader", type=Path, default=reader)
 p.add_argument("--approved-id", action="append", default=[])
 a = p.parse_args()
 if not re.fullmatch("[a-z][a-z0-9-]{1,45}", a.name):

@@ -5,34 +5,34 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" parent="1" value="Paper Listen    /    ネットワーク構成図" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=34;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="title" parent="1" value="Paper Listen    /    Network architecture" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=34;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="30" y="10" width="1050" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="date" parent="1" value="配布版の設計   ·   2026.12.19" style="text;html=0;whiteSpace=wrap;align=right;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="date" parent="1" value="Personal library   ·   2026.12.19" style="text;html=0;whiteSpace=wrap;align=right;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="1130" y="20" width="440" height="40" as="geometry" />
         </mxCell>
         <mxCell id="local" parent="1" value="" style="rounded=1;arcSize=4;strokeWidth=1.6;fillColor=#F2F6FB;strokeColor=#BFCDDD;container=1;collapsible=0;" vertex="1">
           <mxGeometry x="30" y="90" width="1540" height="220" as="geometry" />
         </mxCell>
-        <mxCell id="local-t" parent="local" value="教材の作成と配置   /   作成者の PC" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#34559B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="local-t" parent="local" value="Local build   /   Personal computer" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#34559B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="20" y="10" width="1500" height="40" as="geometry" />
         </mxCell>
         <mxCell id="device" parent="1" value="" style="rounded=1;arcSize=4;strokeWidth=1.6;fillColor=#F6F8FA;strokeColor=#C1CFD9;container=1;collapsible=0;" vertex="1">
           <mxGeometry x="30" y="400" width="330" height="480" as="geometry" />
         </mxCell>
-        <mxCell id="device-t" parent="device" value="閲覧端末" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="device-t" parent="device" value="Reading device" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="20" y="10" width="290" height="40" as="geometry" />
         </mxCell>
         <mxCell id="cloud" parent="1" value="" style="rounded=1;arcSize=4;strokeWidth=1.6;fillColor=#EFF9F6;strokeColor=#79BAAC;container=1;collapsible=0;" vertex="1">
           <mxGeometry x="440" y="400" width="1130" height="220" as="geometry" />
         </mxCell>
-        <mxCell id="cloud-t" parent="cloud" value="Cloudflare   /   本人限定の Web 配信（任意）" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#006D61;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="cloud-t" parent="cloud" value="Cloudflare   /   Optional private hosting" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#006D61;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="20" y="10" width="1090" height="40" as="geometry" />
         </mxCell>
         <mxCell id="idp" parent="1" value="" style="rounded=1;arcSize=4;strokeWidth=1.6;fillColor=#F6F8FA;strokeColor=#C1CFD9;container=1;collapsible=0;" vertex="1">
           <mxGeometry x="440" y="680" width="330" height="200" as="geometry" />
         </mxCell>
-        <mxCell id="idp-t" parent="idp" value="外部 IdP" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="idp-t" parent="idp" value="External IdP" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="20" y="10" width="290" height="40" as="geometry" />
         </mxCell>
         <mxCell id="pdf" parent="local" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#A8BAD4;container=1;collapsible=0;" vertex="1">
@@ -44,7 +44,7 @@
         <mxCell id="pdf-name" parent="pdf" value="PDF.js" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="pdf-sub" parent="pdf" value="英文と表示位置を抽出" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="pdf-sub" parent="pdf" value="Text and coordinates" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
         <mxCell id="tts" parent="local" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#A8BAD4;container=1;collapsible=0;" vertex="1">
@@ -56,7 +56,7 @@
         <mxCell id="tts-name" parent="tts" value="Kokoro-82M" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="tts-sub" parent="tts" value="端末内で音声を生成" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="tts-sub" parent="tts" value="Local narration" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
         <mxCell id="html" parent="local" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#A8BAD4;container=1;collapsible=0;" vertex="1">
@@ -65,10 +65,10 @@
         <mxCell id="html-icon" parent="html" value="" style="shape=mxgraph.aws4.folder;fillColor=#34559B;strokeColor=none;aspect=fixed;" vertex="1">
           <mxGeometry x="115" y="10" width="40" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="html-name" parent="html" value="ローカル教材" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="html-name" parent="html" value="Local reader" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="html-sub" parent="html" value="PDF・音声・解説を統合" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="html-sub" parent="html" value="PDF, audio and notes" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
         <mxCell id="deploy" parent="local" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#A8BAD4;container=1;collapsible=0;" vertex="1">
@@ -80,7 +80,7 @@
         <mxCell id="deploy-name" parent="deploy" value="Wrangler" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="deploy-sub" parent="deploy" value="選択した教材のみ配置" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="deploy-sub" parent="deploy" value="Selected readers only" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
         <mxCell id="browser" parent="device" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#ACBECA;container=1;collapsible=0;" vertex="1">
@@ -89,10 +89,10 @@
         <mxCell id="browser-icon" parent="browser" value="" style="shape=mxgraph.citrix2.citrix_enterprise_browser;fillColor=#40576B;strokeColor=none;aspect=fixed;" vertex="1">
           <mxGeometry x="115" y="10" width="40" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="browser-name" parent="browser" value="Web ブラウザ" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="browser-name" parent="browser" value="Browser" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="browser-sub" parent="browser" value="PC・スマートフォン" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="browser-sub" parent="browser" value="Desktop or mobile" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
         <mxCell id="storage" parent="device" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#ACBECA;container=1;collapsible=0;" vertex="1">
@@ -104,7 +104,7 @@
         <mxCell id="storage-name" parent="storage" value="localStorage" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="storage-sub" parent="storage" value="再生位置・しおり" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="storage-sub" parent="storage" value="Position and bookmarks" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
         <mxCell id="access" parent="cloud" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#8BB6AD;container=1;collapsible=0;" vertex="1">
@@ -116,7 +116,7 @@
         <mxCell id="access-name" parent="access" value="Cloudflare Access" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="access-sub" parent="access" value="本人だけにアクセスを許可" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="access-sub" parent="access" value="Owner-only policy" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
         <mxCell id="worker" parent="cloud" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#8BB6AD;container=1;collapsible=0;" vertex="1">
@@ -128,7 +128,7 @@
         <mxCell id="worker-name" parent="worker" value="Cloudflare Workers" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="worker-sub" parent="worker" value="JWT と利用者を検証" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="worker-sub" parent="worker" value="Check JWT and user" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
         <mxCell id="assets" parent="cloud" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#8BB6AD;container=1;collapsible=0;" vertex="1">
@@ -140,7 +140,7 @@
         <mxCell id="assets-name" parent="assets" value="Workers Static Assets" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="assets-sub" parent="assets" value="分割した教材を保存" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="assets-sub" parent="assets" value="Private asset chunks" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
         <mxCell id="google" parent="idp" value="" style="rounded=1;arcSize=8;strokeWidth=1.6;fillColor=#ffffff;strokeColor=#ACBECA;container=1;collapsible=0;" vertex="1">
@@ -152,20 +152,20 @@
         <mxCell id="google-name" parent="google" value="Google" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=23;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="55" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="google-sub" parent="google" value="アカウントで本人確認" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="google-sub" parent="google" value="Sign in with Google" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="5" y="90" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="extract" parent="1" edge="1" source="pdf" target="tts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#34559B;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#34559B;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="英文">
+        <mxCell id="extract" parent="1" edge="1" source="pdf" target="tts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#34559B;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#34559B;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="Text">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="0" y="-20" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="speak" parent="1" edge="1" source="tts" target="html" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#34559B;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#34559B;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="文ごとの音声">
+        <mxCell id="speak" parent="1" edge="1" source="tts" target="html" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#34559B;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#34559B;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" value="Audio">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="0" y="-20" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="select" parent="1" edge="1" source="html" target="deploy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#34559B;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#34559B;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" value="配信対象">
+        <mxCell id="select" parent="1" edge="1" source="html" target="deploy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#34559B;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#34559B;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" value="Selected">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="0" y="-20" as="offset" />
           </mxGeometry>
@@ -190,41 +190,41 @@
             <mxPoint x="0" y="-20" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="auth" parent="1" edge="1" source="access" target="google" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#006D61;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#006D61;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;startArrow=block;startFill=1;startSize=7;" value="認証連携">
+        <mxCell id="auth" parent="1" edge="1" source="access" target="google" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#006D61;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#006D61;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;startArrow=block;startFill=1;startSize=7;" value="Sign-in">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="56" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="save" parent="1" edge="1" source="browser" target="storage" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#40576B;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#40576B;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;startArrow=block;startFill=1;startSize=7;" value="端末内">
+        <mxCell id="save" parent="1" edge="1" source="browser" target="storage" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;strokeWidth=2.5;strokeColor=#40576B;endArrow=block;endFill=1;endSize=7;fontSize=18;fontColor=#40576B;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;startArrow=block;startFill=1;startSize=7;" value="Local">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="47" y="0" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="leg" parent="1" value="通信とデータの流れ" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="leg" parent="1" value="Data flow" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontStyle=1;fontColor=#122E3A;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="850" y="690" width="700" height="40" as="geometry" />
         </mxCell>
         <mxCell id="legend-0" parent="1" value="" style="shape=line;strokeColor=#34559B;strokeWidth=3;" vertex="1">
           <mxGeometry x="850" y="760" width="60" height="1" as="geometry" />
         </mxCell>
-        <mxCell id="key-0" parent="1" value="教材の作成" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="key-0" parent="1" value="Build" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="930" y="740" width="250" height="40" as="geometry" />
         </mxCell>
         <mxCell id="legend-1" parent="1" value="" style="shape=line;strokeColor=#34559B;strokeWidth=3;dashed=1;dashPattern=5 3;" vertex="1">
           <mxGeometry x="1190" y="760" width="60" height="1" as="geometry" />
         </mxCell>
-        <mxCell id="key-1" parent="1" value="教材の配置（任意）" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="key-1" parent="1" value="Deploy (optional)" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="1270" y="740" width="250" height="40" as="geometry" />
         </mxCell>
         <mxCell id="legend-2" parent="1" value="" style="shape=line;strokeColor=#006D61;strokeWidth=3;" vertex="1">
           <mxGeometry x="850" y="820" width="60" height="1" as="geometry" />
         </mxCell>
-        <mxCell id="key-2" parent="1" value="閲覧・認証" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="key-2" parent="1" value="Read and sign in" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="930" y="800" width="250" height="40" as="geometry" />
         </mxCell>
         <mxCell id="legend-3" parent="1" value="" style="shape=line;strokeColor=#40576B;strokeWidth=3;" vertex="1">
           <mxGeometry x="1190" y="820" width="60" height="1" as="geometry" />
         </mxCell>
-        <mxCell id="key-3" parent="1" value="端末内の読み書き" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
+        <mxCell id="key-3" parent="1" value="Local storage" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=20;fontStyle=0;fontColor=#40576B;strokeColor=none;fillColor=none;spacing=0;pointerEvents=0;" vertex="1">
           <mxGeometry x="1270" y="800" width="250" height="40" as="geometry" />
         </mxCell>
       </root>

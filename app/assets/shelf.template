@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@@HASH@@'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Library | Paper Listen</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132d2b;--green:#00695e;--sub:#4d6664;--line:#d7e3df}
+body{max-width:1160px;margin:auto;padding:0 4%;font:16px/1.42 system-ui,sans-serif;color:var(--ink)}
+header,.brand,.head,article,.meta,.tags,.actions,.filters,footer{display:flex;align-items:center;gap:14px}
+header,.head,footer{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font:bold 30px Georgia,serif;letter-spacing:-1.4px;gap:9px}
+input,button{font:inherit;border:1px solid #c1d0cb;padding:10px 15px;border-radius:9px;background:white;color:inherit}
+input{width:100%;min-width:0;background:#f8faf9}
+.filters{flex:1;justify-content:end;gap:10px}
+[role=search]{width:min(360px,100%);min-width:100px}
+button{cursor:pointer;white-space:nowrap}
+button[aria-pressed=true],.open{background:var(--green);color:white}
+.head{margin:26px 0 10px}h1{font:650 17px system-ui;margin:0}
+article{border-top:1px solid var(--line);padding:24px 0;gap:23px}
+.cover{background:#d9ede7;color:#00695e;width:82px;height:106px;flex:none;display:grid;place-content:center;border-radius:4px;box-shadow:inset 5px 0 #0001}
+article:nth-child(3n+2) .cover{background:#daeaf5;color:#29577f}
+article:nth-child(3n) .cover{background:#f7e5ce;color:#975121}
+.copy{flex:1;min-width:0;overflow-wrap:anywhere}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+.meta{font-size:14px;color:var(--sub);flex-wrap:wrap;gap:6px 12px}
+.journal{font-weight:650;color:var(--green)}
+.impact{border-left:1px solid #bccbc6;padding-left:12px;font-variant-numeric:tabular-nums}
+.reader{display:block;color:var(--ink);font:700 25px/1.22 Georgia,serif;margin:7px 0 12px;letter-spacing:-.4px}
+.tags{gap:7px;flex-wrap:wrap}.tag{border-radius:6px;padding:4px 9px;background:#ebf5f1;color:#145d51;font-size:13px}
+small,footer,#status{color:var(--sub);font-size:13px}
+.actions{display:grid;gap:9px;text-align:center;min-width:135px}.open{border-radius:8px;padding:10px 22px;font-weight:600}
+.save{border:0;font-size:25px;color:#48615e;padding:5px 8px}.save[aria-pressed=true]{background:#e4f4ee;color:var(--green)}
+footer{border-top:1px solid var(--line);padding:18px 0 36px;flex-wrap:wrap}
+@media(max-width:740px){header{gap:18px}.filters{flex-basis:100%;font-size:14px}
+[role=search]{flex:1}article{display:grid;grid-template-columns:1fr auto;gap:12px;padding:17px 0}
+.cover{display:none}.copy{grid-column:1/-1}.reader{font-size:21px}
+.actions{display:flex;flex-direction:row-reverse;justify-content:space-between}.open{padding:8px 17px}footer{font-size:12px}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 38 36" width="37" height="36" aria-hidden="true"><path d="M2 4c6 0 11 1 16 4 5-3 10-4 16-4v23c-6 0-11 1-16 4-5-3-10-4-16-4z" fill="#007365"/><path d="M8 15v5m5-9v13m5-8v10m5-13v10m5-9v5" stroke="#e1ffb6" stroke-width="2.3" stroke-linecap="round"/></svg>Paper Listen</div>
+<div class="filters"><div role="search"><input id="search" type="search" maxlength="256" autocomplete="off" spellcheck="false" placeholder="Search papers, journals or tags" aria-label="Search papers, journals or tags"></div>
+<button type="button" id="favorites" aria-pressed="false">★ Favorites</button></div></header>
+<div class="head"><h1>Library</h1><span id="status" role="status"></span></div><main></main>
+<footer><span>Bookmarks and playback position stay in this browser.</span><span id="legend">JIF · Journal Impact Factor</span></footer>
+<script type="application/json" id="items">@@DATA@@</script>
+<script>
+const get=id=>document.getElementById(id), list=JSON.parse(get('items').textContent);
+const main=document.querySelector('main'),q=get('search'),filter=get('favorites');
+function el(tag,cls,text){
+ const x=document.createElement(tag);x.className=cls;x.textContent=text;return x
+}
+function metric(item){
+ const m=item.impact;
+ if(!m)return el('span','impact','JIF unavailable');
+ const label='JIF '+m.value+' ('+m.year+(item.demo?' · Demo':'')+')';
+ if(item.demo)return el('span','impact',label);
+ const a=el('a','impact',label+' ↗');
+ a.href=m.source;a.target='_blank';a.rel='noopener noreferrer';a.title='View the source for this Journal Impact Factor';
+ return a
+}
+function cover(){
+ const box=el('div','cover','');box.setAttribute('aria-hidden','true');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('width','56');svg.setAttribute('height','46');
+ [8,16,32,18,40,24,12,22,8].forEach((h,i)=>{
+  const bar=document.createElementNS(svg.namespaceURI,'rect');
+  for(const [key,v] of Object.entries({x:2+6*i,y:23-h/2,width:3.5,height:h,rx:1.75,fill:'currentColor'}))bar.setAttribute(key,v);
+  svg.append(bar)
+ });box.append(svg);return box
+}
+function render(){
+ main.replaceChildren();
+ const term=q.value.slice(0,q.maxLength).trim().toLowerCase();
+ for(const item of list){
+  const key='pl.star.'+item.id;
+  let saved=false;
+  try {saved=localStorage.getItem(key)==='1'} catch{}
+  if(filter.ariaPressed==='true'&&!saved) continue;
+  if(![item.title,item.journal,...item.tags].join(' ').toLowerCase().includes(term)) continue;
+  const row=el('article','',''),col=el('div','copy',''),meta=el('div','meta','');
+  if(item.journal)meta.append(el('span','journal',item.journal));
+  if(item.year)meta.append(el('span','year',item.year));
+  if(item.journal)meta.append(metric(item));
+  const a=el('a','reader',item.title),tags=el('div','tags',''),btn=el('button','save',saved?'★':'☆');
+  a.href='./'+item.id+'.html';
+  for(const tag of item.tags)tags.append(el('span','tag',tag));
+  btn.ariaPressed=String(saved);btn.setAttribute('aria-label','Favorite '+item.title);
+  btn.onclick=()=>{try{localStorage.setItem(key,saved?'0':'1');render()}catch{get('status').textContent='Unable to save favorites in this browser.'}};
+  const actions=el('div','actions',''),open=el('a','open','Open  →');open.href=a.href;
+  open.setAttribute('aria-label','Open '+item.title);
+  actions.append(el('small','',[item.audio==='device'?'Device voice':item.audio,item.count+' passages'].filter(Boolean).join(' · ')),open);
+  col.append(meta,a,tags);row.append(cover(),col,actions,btn);main.append(row)
+ }
+ get('status').textContent=list.length?main.childElementCount+' of '+list.length:'Add a PDF to start listening.';
+}
+if(list.some(item=>item.demo))get('legend').textContent='Demo articles and JIF values are fictional.';
+q.oninput=render;filter.onclick=()=>{filter.ariaPressed=String(filter.ariaPressed!=='true');render()};
+render()
+</script></body></html>

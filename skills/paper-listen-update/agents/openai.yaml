@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Listen Update"
+  short_description: "Update journal metrics or rebuild a saved paper"
+  default_prompt: "Use $paper-listen-update to update the journal metadata of a saved paper locally."

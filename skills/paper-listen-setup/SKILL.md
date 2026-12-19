@@ -1,6 +1,6 @@
 ---
 name: paper-listen-setup
-description: "Set up Paper Listen from scratch on a new computer, check the local PDF and Kokoro pipeline, or configure optional private hosting with Cloudflare Access. Paper Listenをゼロから構築、初期設定、本人限定の配信を準備するときに使う。For routine paper additions use paper-listen."
+description: "Set up Paper Listen from scratch on a new computer, check the local PDF and Kokoro pipeline, or configure optional private hosting with Cloudflare Access. For routine paper additions use paper-listen."
 ---
 
 # Paper Listen setup
@@ -10,7 +10,7 @@ Default to a local library. The sibling paper-listen folder contains the reader.
 ## Local setup
 
 1. Check for uv, Chrome or Playwright Chromium, curl, and either ffmpeg or lame. Use the user's package manager for missing prerequisites with permission. If Chrome is absent, use `uv run --python 3.12 --with playwright==1.58.0 python -m playwright install chromium`. Voice files are fetched on the first Kokoro run and checked by SHA-256. Do not install a system service.
-2. Set SET to the directory containing this file, SK to its sibling paper-listen, and LIB to an empty private directory outside Git, default "$HOME/PaperListen". Keep generated content off shared/synced folders unless explicitly chosen. Run:
+2. Set SET to the directory containing this file, SK to its installed sibling paper-listen (or the app directory at the repository root in a checkout), and LIB to an empty private directory outside Git, default "$HOME/PaperListen". Keep generated content off shared/synced folders unless explicitly chosen. Run:
 
 ```sh
 uv run --python 3.12 "$SET/scripts/setup.py" --reader "$SK" --root "$LIB"

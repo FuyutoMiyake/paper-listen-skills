@@ -6,10 +6,12 @@ import sys
 import subprocess
 from pathlib import Path
 
+base = Path(__file__).resolve().parents[2]
+reader = base / "paper-listen"
+if not (reader / "scripts" / "library.py").is_file():
+    reader = base.parent / "app"
 p = argparse.ArgumentParser()
-p.add_argument(
-    "--reader", type=Path, default=Path(__file__).resolve().parents[2] / "paper-listen"
-)
+p.add_argument("--reader", type=Path, default=reader)
 p.add_argument("--root", type=Path, default=Path.home() / "PaperListen")
 a = p.parse_args()
 sk = a.reader.resolve()

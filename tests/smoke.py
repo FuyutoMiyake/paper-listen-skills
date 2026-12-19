@@ -90,7 +90,24 @@ with tempfile.TemporaryDirectory() as folder:
         command.append("--device-voice")
     run(*command)
     run(*command, reject=True)
+    assert (target / "paper-listen-update" / "SKILL.md").is_file()
+    cli = target / "paper-listen" / "paper_listen.py"
+    saved = (root / "sample.html").read_bytes()
+    meta = [cli, "--root", root, "metadata", "sample"]
+    run(*meta, "--journal", "Demo Journal", "--year", "2026")
+    run(*meta, "--jif", "3.4", reject=True)
+    metrics = ["--jif", "3.4", "--jif-year", "2024", "--jif-source"]
+    run(*meta, *metrics, "http://example.org/jif", reject=True)
+    run(*meta, *metrics, "https://example.org/jif")
+    assert saved == (root / "sample.html").read_bytes()
     run(*command, "--update")
+    row = json.loads((root / "library.json").read_text())[0]
+    assert row["impact"] == {
+        "value": "3.4",
+        "year": "2024",
+        "source": "https://example.org/jif",
+    }
+    assert row["year"] == 2026
     run(setup / "setup.py", "--root", root)
     run(reader / "verify.py", root / "sample.html")
     assert "Listening <example>" not in (root / "index.html").read_text()
@@ -108,6 +125,9 @@ with tempfile.TemporaryDirectory() as folder:
         pages = json.loads((out / "pages.json").read_text())
         assert ("sample.html" in pages) == approved
         if approved:
+            assert b"https://example.org/jif" in b"".join(
+                (out / "assets" / f).read_bytes() for f in pages["index.html"]
+            )
             assert (
                 b"".join(
                     (out / "assets" / f).read_bytes() for f in pages["sample.html"]
@@ -119,4 +139,16 @@ with tempfile.TemporaryDirectory() as folder:
             assert all(
                 b"Listening" not in f.read_bytes() for f in (out / "assets").iterdir()
             )
-    print("Smoke test passed.")
+    run(*meta, "--clear-jif")
+    assert "impact" not in json.loads((root / "library.json").read_text())[0]
+    run(*meta, *metrics, "https://example.org/jif")
+    run(*meta, "--journal", "Corrected Journal")
+    assert "impact" not in json.loads((root / "library.json").read_text())[0]
+    # Run the code-only path outside the installed skills.
+    plain = tmp / "plain"
+    direct = [project / "app" / "paper_listen.py", "--root", plain]
+    args = [source, "--id", "plain", "--title", "Test paper", "--device-voice"]
+    run(*direct, "add", *args)
+    run(*direct, "update", *args)
+    run(*direct, "verify", "plain")
+    print("Standalone import, update and JIF checks passed.")
