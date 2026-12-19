@@ -6,9 +6,9 @@
 
 | 論文を探す | 原文を見ながら聴く |
 | :--- | :--- |
-| [![論文一覧。検索、分野別のタグ、再生時間、お気に入りを表示](docs/images/library.png)](docs/images/library.png) | [![再生中の一文を黄色で示し、右側に英文の構造と語句の意味を表示](docs/images/reader.png)](docs/images/reader.png) |
+| [![論文一覧。デモ用のJIF、検索、分野別のタグ、再生時間、お気に入りを表示](docs/images/library.png)](docs/images/library.png) | [![再生中の一文を黄色で示し、右側に英文の構造と語句の意味を表示](docs/images/reader.png)](docs/images/reader.png) |
 
-開発者のWeb版に架空の教材を表示した例です。画像をクリックすると拡大できます。配布版では日本語の操作画面とシンプルな論文一覧を使います。
+開発者のWeb版に架空の教材を表示した例です。各誌の JIF（Journal Impact Factor）は画面説明用の架空の値で、数値の横に「Demo」と表示しています。画像をクリックすると拡大できます。配布版では日本語の操作画面とシンプルな論文一覧を使い、JIF は表示しません。
 
 | スキル | できること |
 | --- | --- |
