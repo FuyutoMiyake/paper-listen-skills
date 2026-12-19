@@ -17,7 +17,8 @@ uv run --python 3.12 "$SET/scripts/setup.py" --reader "$SK" --root "$LIB"
 ```
 
 3. Open the local index.html and confirm the empty or existing shelf. To verify synthesis with synthetic data, run `uv run --python 3.12 --script tests/smoke.py --audio` from the downloaded repository. If only installed skills are present, run a disposable example through the sibling SKILL.md. Do not use real documents for a setup test. Name any untested stage. When a real paper is requested, use the sibling skill in the chosen LIB.
-4. Return the local index path and explain how to add the first PDF. Stop here unless the user requested hosting.
+4. Check that the generated shelf follows the five [library search rules](../paper-listen/SKILL.md#library-search). Use the same shelf template for local and hosted builds.
+5. Return the local index path and explain how to add the first PDF. Stop here unless the user requested hosting.
 
 ## Optional hosting
 

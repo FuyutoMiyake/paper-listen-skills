@@ -2,11 +2,11 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@@HASH@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@@HASH@@'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Paper Listen</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:990px;padding:6vh 5%;background:#f7f8f6;color:#143633;font:16px/1.65 system-ui,sans-serif}
-header,form,article{display:flex;align-items:center;gap:14px}header{justify-content:space-between}
+header,[role=search],article{display:flex;align-items:center;gap:14px}header{justify-content:space-between}
 h1{font:bold clamp(32px,6vw,50px) Georgia,serif;letter-spacing:-1px}input,button{font:inherit;border:1px solid #c1d0cb;padding:10px 15px;border-radius:9px;background:white;color:inherit}
 input{flex:1;min-width:50px}button{cursor:pointer;white-space:nowrap}
 button[aria-pressed=true]{background:#075d52;color:white}article{border-top:1px solid #ccd8d5;padding:22px 0}
@@ -14,8 +14,8 @@ article div{flex:1;overflow-wrap:anywhere}a{color:#114541;text-decoration:none;f
 small,footer,#status{color:#456760}footer{margin:3rem 0;font-size:14px}small{display:block;margin-top:6px}
 </style></head><body>
 <header><h1>Paper Listen</h1><span>文献一覧</span></header>
-<form><input id="search" type="search" placeholder="論文名・タグを検索" aria-label="論文名・タグを検索">
-<button type="button" id="favorites" aria-pressed="false">★ お気に入り</button></form>
+<div role="search"><input id="search" type="search" maxlength="256" autocomplete="off" spellcheck="false" placeholder="論文名・タグを検索" aria-label="論文名・タグを検索">
+<button type="button" id="favorites" aria-pressed="false">★ お気に入り</button></div>
 <p id="status" role="status"></p><main></main>
 <footer>しおりと再生位置はこのブラウザに保存します。共有端末での利用にはご注意ください。</footer>
 <script type="application/json" id="items">@@DATA@@</script>
@@ -24,12 +24,13 @@ const get=id=>document.getElementById(id), list=JSON.parse(get('items').textCont
 const main=document.querySelector('main'),q=get('search'),filter=get('favorites');
 function render(){
  main.replaceChildren();
+ const term=q.value.slice(0,q.maxLength).trim().toLowerCase();
  for(const item of list){
   const key='pl.star.'+item.id;
   let saved=false;
   try {saved=localStorage.getItem(key)==='1'} catch{}
   if(filter.ariaPressed==='true'&&!saved) continue;
-  if(![item.title,...item.tags].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())) continue;
+  if(![item.title,...item.tags].join(' ').toLowerCase().includes(term)) continue;
   const row=document.createElement('article'),col=document.createElement('div');
   const a=document.createElement('a'),tags=document.createElement('small'),btn=document.createElement('button');
   a.textContent=item.title;a.href='./'+item.id+'.html';
@@ -41,5 +42,5 @@ function render(){
  get('status').textContent=list.length?main.childElementCount+' / '+list.length+' 本':'まだ論文はありません。Paper Listen スキルにPDFを渡して追加できます。'
 }
 q.oninput=render;filter.onclick=()=>{filter.ariaPressed=String(filter.ariaPressed!=='true');render()};
-document.querySelector('form').onsubmit=e=>e.preventDefault();render()
+render()
 </script></body></html>

@@ -67,6 +67,27 @@ with sync_playwright() as pw:
     page.locator("article button").first.click()
     page.locator("#favorites").click()
     assert page.locator("article").count() == 1
+    search = page.get_by_role("searchbox")
+    shelf_url = page.url
+    title = page.locator("article a").inner_text()
+    search.fill(title[:12])
+    assert page.locator("article").count() == 1
+    marker = "pl-search-check-9721"
+    search.fill(f"<{marker}>")
+    search.press("Enter")
+    assert page.url == shelf_url and page.locator("article").count() == 0
+    assert page.locator(marker).count() == 0
+    assert page.evaluate("""token => [localStorage, sessionStorage].every(
+        store => !JSON.stringify(store).includes(token))""", marker)
+    search.fill("")
+    assert page.locator("article").count() == 1
+    search.focus()
+    page.keyboard.insert_text("文" * 300)
+    assert search.input_value() == "文" * 256
+    page.reload()
+    assert search.input_value() == ""
+    assert page.locator("article").count() > 0
+    print("Local search, storage and input limit OK.")
     browser.close()
     if errors:
         raise SystemExit(errors[:3])
