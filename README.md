@@ -61,7 +61,11 @@ uv run --python 3.12 --script tests/smoke.py --audio
 
 ## どこで何を処理するか
 
-![PCで英語論文を音声化してブラウザで再生。任意のWeb配信ではCloudflare Accessで本人確認し、Workersから選んだ教材を配信](docs/images/network.png)
+PC内で教材を作り、そのままブラウザで読めます。別の端末からも読む場合は、選んだ教材だけを Cloudflare に配置できます。
+
+![配布版のネットワーク構成図。作成用PCからの教材の配置と、閲覧端末からCloudflare Accessを経由する認証付きの閲覧経路](docs/images/network.png)
+
+[編集用の原図（draw.io）](docs/images/network.drawio) · [高解像度PNG](docs/images/network.drawio.png)
 
 - PDF の文字座標を PDF.js で抽出し、エージェントが読み順を確認して文ごとの解説を書きます。スキャン画像、表、数式、段組みでは修正が必要なことがあります。入力は 64 MiB 以下の信頼できるテキスト PDF を対象にしています。
 - [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) の [ONNX 版](https://github.com/thewh1teagle/kokoro-onnx) を使い、米国英語の af_heart で音声をローカル生成します。モデルは初回取得後にハッシュを照合し、端末にキャッシュします。端末の英語音声も選べます。
