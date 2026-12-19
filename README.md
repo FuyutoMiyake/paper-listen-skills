@@ -4,6 +4,12 @@
 
 **[ZIP をダウンロード](https://github.com/FuyutoMiyake/paper-listen-skills/archive/refs/heads/main.zip)** · [初期設定](skills/paper-listen-setup/SKILL.md) · [論文の追加](skills/paper-listen/SKILL.md) · [本人限定のWeb配信](skills/paper-listen-setup/1219_cloudflare.md)
 
+| 論文を探す | 原文を見ながら聴く |
+| :--- | :--- |
+| [![論文一覧。検索、分野別のタグ、再生時間、お気に入りを表示](docs/images/library.png)](docs/images/library.png) | [![再生中の一文を黄色で示し、右側に英文の構造と語句の意味を表示](docs/images/reader.png)](docs/images/reader.png) |
+
+開発者のWeb版に架空の教材を表示した例です。画像をクリックすると拡大できます。配布版では日本語の操作画面とシンプルな論文一覧を使います。
+
 | スキル | できること |
 | --- | --- |
 | paper-listen-setup | 動作環境を調べて空のライブラリを作ります。Cloudflare Access による非公開配信も選べます。 |
@@ -54,6 +60,8 @@ uv run --python 3.12 --script tests/smoke.py --audio
 テスト用の英文と解説は架空のものです。音声生成を省くには最後の --audio を外します。手元の原稿を利用せず、一時ライブラリはテスト後に破棄します。テストはエージェントによる解説の内容や Cloudflare 上の実配信までは確認しません。
 
 ## どこで何を処理するか
+
+![PCで英語論文を音声化してブラウザで再生。任意のWeb配信ではCloudflare Accessで本人確認し、Workersから選んだ教材を配信](docs/images/network.png)
 
 - PDF の文字座標を PDF.js で抽出し、エージェントが読み順を確認して文ごとの解説を書きます。スキャン画像、表、数式、段組みでは修正が必要なことがあります。入力は 64 MiB 以下の信頼できるテキスト PDF を対象にしています。
 - [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) の [ONNX 版](https://github.com/thewh1teagle/kokoro-onnx) を使い、米国英語の af_heart で音声をローカル生成します。モデルは初回取得後にハッシュを照合し、端末にキャッシュします。端末の英語音声も選べます。
