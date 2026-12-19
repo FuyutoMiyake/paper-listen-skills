@@ -1,0 +1,73 @@
+# /// script
+# requires-python = ">=3.11,<3.14"
+# dependencies = ["playwright==1.58.0"]
+# ///
+"""Check a local reading edition, including audio playback when available."""
+
+from playwright.sync_api import sync_playwright, Error
+import argparse
+from pathlib import Path
+
+p = argparse.ArgumentParser()
+p.add_argument("reader", type=Path)
+args = p.parse_args()
+if not __debug__:
+    raise SystemExit("Run without -O")
+with sync_playwright() as pw:
+    try:
+        browser = pw.chromium.launch(channel="chrome")
+    except Error:
+        browser = pw.chromium.launch()
+    page = browser.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)[:140]))
+    page.on(
+        "console",
+        lambda m: (
+            errors.append(m.text[:120]) if "Content Security Policy" in m.text else None
+        ),
+    )
+
+    def block(route):
+        errors.append("Unexpected network request")
+        route.abort()
+
+    page.route(
+        "**://**/*",
+        lambda route: (
+            block(route)
+            if route.request.url.startswith(("http:", "https:"))
+            else route.continue_()
+        ),
+    )
+    page.goto(args.reader.resolve().as_uri(), timeout=120000)
+    assert page.locator("input[type=file]").count() == 0
+    page.locator("#play:enabled").wait_for(timeout=30000)
+    assert page.evaluate(
+        "()=>seq.length > 0 && seq.every(row=>row.r.length&&row.note.length)"
+    )
+    if page.evaluate("()=>!!seq[index].a"):
+        page.locator("#play").click()
+        page.wait_for_function(
+            "()=>document.querySelector('audio').currentTime>0.03", timeout=12000
+        )
+        print("MP3 playback verified")
+    else:
+        print("Device voice not tested")
+    page.locator("#star").click()
+    page.reload(timeout=120000)
+    page.locator("#play:enabled").wait_for()
+    assert page.evaluate("()=>bookmarks.size===1")
+    page.locator("#books").click()
+    page.locator("article a").first.wait_for()
+    assert any(
+        a.get_attribute("href") == "./" + args.reader.name
+        for a in page.locator("article a").all()
+    )
+    page.locator("article button").first.click()
+    page.locator("#favorites").click()
+    assert page.locator("article").count() == 1
+    browser.close()
+    if errors:
+        raise SystemExit(errors[:3])
+    print("Notes, bookmarks and library OK. No HTTP request observed.")

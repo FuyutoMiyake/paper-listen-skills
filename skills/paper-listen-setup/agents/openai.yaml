@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Listen Setup"
+  short_description: "Set up a personal PDF listening library"
+  default_prompt: "Use $paper-listen-setup to prepare a local library and test it without uploading files."
