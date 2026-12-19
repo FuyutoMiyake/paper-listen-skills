@@ -64,3 +64,7 @@ uv run --python 3.12 --script tests/smoke.py --audio
 ## 同梱ライブラリ
 
 PDF.js、wink-nlp、wink-eng-lite-web-model、WordNet の[ライセンスと表示事項](skills/paper-listen/assets/licenses)を同梱しています。Node.js と npm のある環境で `python3 tools/rebuild.py` を実行すると、公開パッケージから表示用ライブラリと圧縮辞書を再作成できます。Kokoro 本体の重みや学習データは同梱しません。
+
+## ライセンス
+
+自作のコードとスキルの説明は [MIT License](LICENSE) で公開しています。配布時は著作権表示と許諾文を残してください。第三者のライブラリと辞書にはそれぞれの利用条件が適用されます。このリポジトリのライセンスは、利用者が取り込む論文や外部モデルには及びません。
